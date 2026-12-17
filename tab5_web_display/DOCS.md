@@ -1,95 +1,75 @@
 # Tab5 Web Display — Home Assistant Add-on
 
-Транслює будь-який дашборд Home Assistant (Lovelace) на **M5Stack Tab5** через headless Chromium на вашому Raspberry Pi / сервері Home Assistant — без потреби писати LVGL-віджети.
+Mirrors Home Assistant (or any web page) to an **M5Stack Tab5** via headless Chromium running on your Home Assistant server — no custom LVGL widget development required.
 
 ---
 
-## Як створити Long-Lived Access Token (покроково)
+## How to Create a Long-Lived Access Token (Step-by-Step)
 
-Це рекомендований і найнадійніший спосіб входу: браузер автоматично авторизується в Home Assistant, і вам не доведеться вводити пароль на екрані Tab5.
+This is the recommended authentication method: Chromium signs in to Home Assistant automatically so you never have to type a password on the Tab5.
 
-### Крок 1. (Рекомендовано) Створіть окремого користувача для Tab5
-Щоб не давати настінному екрану права адміністратора:
-1. Відкрийте **Налаштування → Люди → Користувачі** (вкладка зверху) → **Додати користувача**.
-2. Вкажіть ім'я (наприклад, `Tab5`), логін та пароль.
-3. Вимкніть **Адміністратор** (можна також увімкнути **Лише локальний доступ**) і натисніть **Створити**.
-4. Вийдіть зі свого акаунту (або відкрийте вікно інкогніто) та увійдіть у Home Assistant під користувачем `Tab5`.
+### Step 1. (Recommended) Create a dedicated non-admin user for Tab5
+To avoid giving your wall display administrator privileges:
+1. Go to **Settings → People → Users** (top tab) → **Add user**.
+2. Enter a name (for example, `Tab5`), username, and password.
+3. Turn **off** **Administrator** (you can also enable **Local access only**) and click **Create**.
+4. Sign out of your main account (or open a private/incognito window) and sign in to Home Assistant as `Tab5`.
 
-*(Якщо хочете, цей крок можна пропустити й створити токен під своїм основним акаунтом.)*
+*(Optional: you can skip this step and create the token under your main account.)*
 
-### Крок 2. Згенеруйте токен
-1. У Home Assistant натисніть на **іконку свого профілю** (ліворуч внизу бічної панелі).
-2. Перейдіть на вкладку **Безпека** (*Security*).
-3. Прокрутіть сторінку до самого низу — розділ **Довготривалі токени доступу** (*Long-Lived Access Tokens*).
-4. Натисніть **Створити токен** (*Create token*).
-5. Введіть назву, наприклад `Tab5 Web Display`, і натисніть **OK**.
-6. **Одразу скопіюйте токен** — Home Assistant показує його лише один раз.
+### Step 2. Generate the token
+1. Click your **Profile icon** in the bottom-left corner of the Home Assistant sidebar.
+2. Open the **Security** tab.
+3. Scroll to the bottom to **Long-lived access tokens**.
+4. Click **Create token**.
+5. Enter a name such as `Tab5 Web Display` and click **OK**.
+6. **Copy the token immediately** — Home Assistant only displays it once.
 
-### Крок 3. Вставте токен у налаштування аддона
-1. Відкрийте **Налаштування → Додатки → Tab5 Web Display → Конфігурація**.
-2. Переконайтеся, що `auth_mode` має значення **`token`**.
-3. Якщо поле **Long-Lived Access Token** (`ha_token`) приховане, увімкніть унизу перемикач **«Показати невикористані необов'язкові параметри конфігурації»**.
-4. Вставте скопійований токен у поле **Long-Lived Access Token** (`ha_token`).
-5. Вкажіть **IP-адресу Tab5** (`device_ip`) та **URL дашборду** (`url`, наприклад `http://127.0.0.1:8123/lovelace/0`).
-6. Натисніть **Зберегти** та запустіть (або перезапустіть) аддон.
+### Step 3. Configure the add-on
+1. Go to **Settings → Add-ons → Tab5 Web Display → Configuration**.
+2. Make sure `auth_mode` is set to **`token`**.
+3. If the **Home Assistant Long-Lived Access Token** (`ha_token`) field is hidden, turn on **Show unused optional configuration options** at the bottom of the page.
+4. Paste your token into **`ha_token`**.
+5. Set **Tab5 IP address** (`device_ip` — shown on the Tab5 settings panel) and **Dashboard URL** (`url`, e.g. `http://homeassistant.local:8123` or `http://<HA_IP>:8123/lovelace/0`).
+6. Choose your preferred **UI Scale (HiDPI)** (`scale` — `2.0` or `2.5` works great on the 5" 1280×720 screen).
+7. Click **Save** and **Start** (or **Restart**) the add-on.
 
-> **Як відкликати токен:** у будь-який момент можна видалити `Tab5 Web Display` у тому ж розділі **Профіль → Безпека → Довготривалі токени доступу**.
-
----
-
-## Альтернативні способи входу
-
-Якщо не хочете використовувати токен:
-- **`credentials`**: оберіть `auth_mode: credentials` і вкажіть `ha_username` та `ha_password` — аддон автоматично заповнить форму входу на `/auth/authorize` і збереже сесію у `/data/browser-profile`.
-- **`manual` + віртуальна клавіатура**: оберіть `auth_mode: manual` із увімкненим `virtual_keyboard: true` та увійдіть один раз прямо з екрана Tab5.
+> **Revoking access:** you can revoke the `Tab5 Web Display` token at any time under **Profile → Security → Long-lived access tokens**.
 
 ---
 
-## Віртуальна клавіатура та власні розкладки
+## Alternative Authentication Modes
 
-- Працює на всіх сторінках, включно з Shadow DOM компонентами Home Assistant (логін, пошук, поля `input_text`, налаштування).
-- Автоматично відкривається при натисканні на текстове поле і ховається при натисканні поза ним або на кнопку `✕`.
-- Кнопка `⌨` у правому нижньому куті дозволяє відкрити клавіатуру вручну в будь-який момент.
-- **28 стандартних розкладок у списку `keyboard_layouts`** (увімкніть лише ті, що потрібні вам):
-  `en` (English), `uk` (Українська), `de` (Deutsch), `fr` (Français), `es` (Español), `it` (Italiano), `pt` (Português), `nl` (Nederlands), `pl` (Polski), `cs` (Čeština), `sk` (Slovenčina), `ro` (Română), `hu` (Magyar), `tr` (Türkçe), `sv` (Svenska), `no` (Norsk), `da` (Dansk), `fi` (Suomi), `el` (Ελληνικά), `bg` (Български), `hr` (Hrvatski), `sr` (Српски), `lt` (Lietuvių), `lv` (Latviešu), `et` (Eesti), `he` (עברית), `ar` (العربية), `ru` (Русский) + символи `123`.
-  Якщо залишити лише 1 розкладку, кнопка перемикання мови автоматично сховається.
+- **`credentials`**: set `auth_mode: credentials` and provide `ha_username` and `ha_password`. The browser automatically fills `/auth/authorize` and persists the session in `/data/browser-profile`.
+- **`manual` + virtual keyboard**: set `auth_mode: manual` with `virtual_keyboard: true` and sign in once directly from the Tab5 touchscreen.
 
-### Як додати власну розкладку клавіатури
+---
 
-Ви можете додати будь-яку власну розкладку (або перевизначити вбудовану) двома способами:
-1. **Через файл у `/config/` (зручно редагувати в File Editor / Studio Code Server):**
-   - Створіть файл `/config/tab5_keyboards.json`.
-   - У налаштуваннях аддона в полі `custom_keyboard_layouts` вкажіть `/config/tab5_keyboards.json`.
-2. **Або вставте JSON напряму** в поле `custom_keyboard_layouts`.
+## Virtual Keyboard & Layouts
 
-Додайте код нової розкладки у `keyboard_layouts` (наприклад, `en,uk,cs` або `en,numpad`).
+- Works across standard pages and Home Assistant's Shadow DOM components (login, search, `input_text` helpers, settings).
+- Opens automatically when tapping any text input and hides when tapping outside or pressing `✕`.
+- Tap the floating `⌨` button in the bottom-right corner to open it manually at any time.
+- **28 built-in standard layouts** selectable in `keyboard_layouts` (enable only the ones you need):
+  `en` (English), `uk` (Українська), `de` (Deutsch), `fr` (Français), `es` (Español), `it` (Italiano), `pt` (Português), `nl` (Nederlands), `pl` (Polski), `cs` (Čeština), `sk` (Slovenčina), `ro` (Română), `hu` (Magyar), `tr` (Türkçe), `sv` (Svenska), `no` (Norsk), `da` (Dansk), `fi` (Suomi), `el` (Ελληνικά), `bg` (Български), `hr` (Hrvatski), `sr` (Српски), `lt` (Lietuvių), `lv` (Latviešu), `et` (Eesti), `he` (עברית), `ar` (العربية), `ru` (Русский) — plus numbers/symbols (`123`).
+  If only one layout is enabled, the language-switch key is hidden automatically.
 
-#### Приклад JSON (`/config/tab5_keyboards.json`)
+### Custom Layouts (Optional)
+You can also define additional custom layouts or override built-in ones via `custom_keyboard_layouts` (either paste a JSON object directly or point to a file such as `/config/tab5_keyboards.json`):
+
 ```json
 {
-  "cs": {
-    "label": "CS",
-    "space": "Mezera",
+  "my_layout": {
+    "label": "MY",
+    "space": "Space",
     "lower": [
-      ["q", "w", "e", "r", "t", "z", "u", "i", "o", "p", "ú"],
-      ["a", "s", "d", "f", "g", "h", "j", "k", "l", "ů", "ě"],
-      ["SHIFT", "y", "x", "c", "v", "b", "n", "m", "č", "ř", "š", "ž", "BACKSPACE"]
+      ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+      ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+      ["SHIFT", "z", "x", "c", "v", "b", "n", "m", "BACKSPACE"]
     ]
   }
 }
 ```
-- Поле `upper` **необов'язкове** — якщо його не вказати, великі літери генеруються автоматично.
-- Нижній рядок керування (`123`, `LANG`, `SPACE`, `.`, `ENTER`, `HIDE`) додається автоматично, якщо ви вказали лише рядки з літерами.
-- Спеціальні клавіші, які можна використовувати у власних рядках: `SHIFT`, `BACKSPACE`, `SPACE`, `ENTER`, `HIDE`, `LANG`, `123`, `ABC`.
-
----
-
-## Встановлення аддона
-
-### Локальний аддон
-1. Скопіюйте папку `tab5_web_display` у `/addons/tab5_web_display` на вашому Home Assistant (через Samba Share або SSH).
-2. Перейдіть у **Налаштування → Додатки → Магазин додатків → ⋮ (праворуч зверху) → Перевірити оновлення**.
-3. У розділі **Локальні додатки** оберіть **Tab5 Web Display** і натисніть **Встановити**.
-
-### Custom Repository (GitHub)
-1. У **Магазин додатків → ⋮ → Репозиторії** додайте URL репозиторію та встановіть **Tab5 Web Display**.
+- `upper` is optional (auto-generated from `lower` if omitted).
+- The bottom control row (`123`, `LANG`, `SPACE`, `.`, `ENTER`, `HIDE`) is added automatically if not specified.
+- Available special keys: `SHIFT`, `BACKSPACE`, `SPACE`, `ENTER`, `HIDE`, `LANG`, `123`, `ABC`.
