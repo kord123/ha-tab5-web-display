@@ -47,3 +47,31 @@ configuration:
   extra_args:
     name: Додаткові аргументи CLI
     description: Необов'язкові прапорці для server.py (для досвідчених користувачів).
+  devices:
+    name: Додаткові пристрої Tab5 (мультидевайс)
+    description: "Необов'язковий список додаткових екранів Tab5 (або залиште верхній device_ip порожнім і перелічіть усі пристрої тут). Кожен пристрій наслідує загальні налаштування, якщо не перевизначено."
+    fields:
+      name:
+        name: Назва пристрою
+        description: Назва для логів і окремого профілю браузера (наприклад, kitchen, hallway).
+      device_ip:
+        name: IP-адреса Tab5
+        description: Локальна WiFi IP-адреса цього Tab5.
+      url:
+        name: URL дашборду
+        description: Окремий URL для цього Tab5 (якщо не вказано — береться загальний).
+      scale:
+        name: Масштаб інтерфейсу (HiDPI)
+        description: Окремий масштаб для цього Tab5 (якщо не вказано — береться загальний).
+      ha_token:
+        name: Long-Lived Access Token
+        description: Окремий токен для цього Tab5 (якщо не вказано — береться загальний).
+      quality:
+        name: Якість JPEG
+        description: Окрема якість JPEG (35–100).
+      max_fps:
+        name: Максимум FPS
+        description: Окреме обмеження FPS (5–60).
+      power_save:
+        name: Енергозбереження WiFi
+        description: Окремий режим енергозбереження (auto або off).

@@ -1,5 +1,5 @@
 name: "Tab5 Web Display"
-version: "1.6.0-ha.10"
+version: "1.6.0-ha.11"
 slug: "tab5_web_display"
 description: "Mirror Home Assistant (or any web page) to an M5Stack Tab5 via headless Chromium with built-in touch virtual keyboard and automatic authentication"
 url: "https://github.com/kord123/ha-tab5-web-display"
@@ -32,8 +32,9 @@ options:
   capture: "jpeg"
   lanes: 2
   extra_args: ""
+  devices: []
 schema:
-  device_ip: str
+  device_ip: str?
   url: url
   auth_mode: list(token|credentials|manual)
   ha_token: password?
@@ -50,3 +51,12 @@ schema:
   capture: list(jpeg|png)
   lanes: int(1,2)
   extra_args: str?
+  devices:
+    - name: str?
+      device_ip: str
+      url: url?
+      scale: list(1.0|1.25|1.6|2.0|2.5|3.2)?
+      ha_token: password?
+      quality: int(35,100)?
+      max_fps: int(5,60)?
+      power_save: list(auto|off)?

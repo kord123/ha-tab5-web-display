@@ -12,6 +12,7 @@ Home Assistant Add-on that runs headless Chromium and mirrors Home Assistant (or
 - **Built-in touch virtual keyboard** — Shadow DOM aware (works with Home Assistant inputs), 28 standard layouts + custom JSON layouts.
 - **3 authentication modes** — Home Assistant Long-Lived Access Token (`token`), automatic login (`credentials`), or manual sign-in (`manual`).
 - **HiDPI UI scaling** — crisp `1.0`, `1.25`, `1.6`, `2.0`, `2.5`, and `3.2` scaling for the 5" 1280×720 Tab5 screen.
+- **Multi-device support** — drive one or multiple Tab5 screens from a single add-on instance with per-device URL, scale, and token overrides.
 - **Ready for Raspberry Pi 5 / 4 (`aarch64`) and x86_64 (`amd64`)**.
 
 ## Installation

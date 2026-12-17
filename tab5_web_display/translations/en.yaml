@@ -47,3 +47,31 @@ configuration:
   extra_args:
     name: Extra CLI arguments
     description: Optional extra arguments passed to server.py (for advanced use).
+  devices:
+    name: Additional Tab5 devices (multi-device mode)
+    description: "Optional list of extra Tab5 displays (or leave top-level device_ip empty and list all devices here). Each entry inherits top-level defaults unless overridden."
+    fields:
+      name:
+        name: Device name
+        description: Friendly name used for logs and browser profile folder (e.g. kitchen, hallway).
+      device_ip:
+        name: Tab5 IP address
+        description: Local WiFi IP address of this Tab5.
+      url:
+        name: Dashboard URL
+        description: Optional custom URL for this Tab5 (defaults to top-level URL).
+      scale:
+        name: UI Scale (HiDPI)
+        description: Optional scale override for this Tab5 (defaults to top-level scale).
+      ha_token:
+        name: Long-Lived Access Token
+        description: Optional per-device token override (defaults to top-level ha_token).
+      quality:
+        name: JPEG quality
+        description: Optional JPEG quality override (35–100).
+      max_fps:
+        name: Max FPS
+        description: Optional max FPS override (5–60).
+      power_save:
+        name: Tab5 WiFi power save
+        description: Optional power save override (auto or off).

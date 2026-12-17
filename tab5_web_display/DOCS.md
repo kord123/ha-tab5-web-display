@@ -84,3 +84,25 @@ You can also define additional custom layouts or override built-in ones via `cus
 - `upper` is optional (auto-generated from `lower` if omitted).
 - The bottom control row (`123`, `LANG`, `SPACE`, `.`, `ENTER`, `HIDE`) is added automatically if not specified.
 - Available special keys: `SHIFT`, `BACKSPACE`, `SPACE`, `ENTER`, `HIDE`, `LANG`, `123`, `ABC`.
+
+---
+
+## Multi-Device Mode (Multiple Tab5 Displays)
+
+You can drive multiple M5Stack Tab5 screens from a single add-on instance:
+- Keep using the top-level `device_ip` for your first display and add more entries under **`devices`**, **or** leave top-level `device_ip` empty and list all devices under **`devices`**.
+- Each entry runs its own isolated Chromium instance and browser profile (`/data/browser-profile-<name>`) and inherits top-level defaults (`url`, `scale`, `ha_token`, `quality`, `max_fps`, `power_save`) unless overridden:
+
+```yaml
+devices:
+  - name: kitchen
+    device_ip: 192.168.50.46
+    url: http://homeassistant.local:8123/lovelace/kitchen
+    scale: "2.5"
+  - name: hallway
+    device_ip: 192.168.50.47
+    url: http://homeassistant.local:8123/lovelace/hallway
+    scale: "1.6"
+```
+
+> **Resource note:** each Tab5 display uses roughly 250–400 MB of RAM for its headless Chromium instance. A Raspberry Pi 5 (8 GB) comfortably runs 5–10+ displays.
