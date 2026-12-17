@@ -1,0 +1,75 @@
+name: Check Upstream Tab5 Web Display Releases
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Every Monday at 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check latest upstream tag/release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          CURRENT_FULL=$(grep -E '^version:' tab5_web_display/config.yaml | head -n1 | sed -E 's/^version:\s*"?([^"]+)"?/\1/' | tr -d '\r')
+          CURRENT_BASE="${CURRENT_FULL%%-ha.*}"
+          echo "Current add-on version: ${CURRENT_FULL} (upstream base: ${CURRENT_BASE})"
+
+          LATEST_TAG=$(curl -fsSL -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/yejun/tab5-web-display/releases/latest" 2>/dev/null \
+            | jq -r '.tag_name // empty' || true)
+
+          if [[ -z "$LATEST_TAG" ]]; then
+            LATEST_TAG=$(curl -fsSL -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/yejun/tab5-web-display/tags?per_page=1" \
+              | jq -r '.[0].name // empty')
+          fi
+
+          if [[ -z "$LATEST_TAG" ]]; then
+            echo "Could not determine latest upstream tag."
+            exit 0
+          fi
+
+          LATEST_VER="${LATEST_TAG#v}"
+          echo "Latest upstream version: ${LATEST_VER} (tag: ${LATEST_TAG})"
+
+          if [[ "$LATEST_VER" == "$CURRENT_BASE" ]]; then
+            echo "Already up to date with upstream ${LATEST_VER}."
+            exit 0
+          fi
+
+          TITLE="Upstream update available: yejun/tab5-web-display ${LATEST_VER}"
+          EXISTING=$(gh issue list --repo "${{ github.repository }}" --state all --search "\"${TITLE}\" in:title" --json number --jq 'length')
+          if [[ "$EXISTING" -gt 0 ]]; then
+            echo "Issue for ${LATEST_VER} already exists, skipping."
+            exit 0
+          fi
+
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "$TITLE" \
+            --body "$(cat <<EOF
+          A new upstream version of **yejun/tab5-web-display** is available!
+
+          - **Current add-on base version:** \`${CURRENT_BASE}\` (\`${CURRENT_FULL}\`)
+          - **Latest upstream version:** \`${LATEST_VER}\` ([\`${LATEST_TAG}\`](https://github.com/yejun/tab5-web-display/releases/tag/${LATEST_TAG}))
+          - **Upstream changelog / commits:** https://github.com/yejun/tab5-web-display/compare/v${CURRENT_BASE}...${LATEST_TAG}
+
+          ### Update checklist
+          - [ ] Review upstream changes to \`server/server.py\`, \`server/tunnel.py\`, and \`requirements.txt\`
+          - [ ] Re-apply add-on enhancements (\`--virtual-keyboard\`, \`--vkb-layouts\`, \`--ha-token\`, \`--ha-username\`, \`--scale\`, Docker flags)
+          - [ ] Bump \`version\` in \`tab5_web_display/config.yaml\` to \`${LATEST_VER}-ha.1\`
+          - [ ] Push to \`main\` (GHCR build workflow will publish new images automatically)
+          EOF
+          )"
