@@ -4,6 +4,17 @@ Mirrors Home Assistant (or any web page) to an **M5Stack Tab5** via headless Chr
 
 ---
 
+## Prerequisites: Tab5 Firmware
+
+Your M5Stack Tab5 must be running the **[yejun/tab5-web-display](https://github.com/yejun/tab5-web-display)** firmware:
+
+1. Flash **Tab5 Web Display** onto your M5Stack Tab5 (via **M5Burner** or by compiling from source using `arduino-cli` as described in the [tab5-web-display README](https://github.com/yejun/tab5-web-display#1-flash-the-firmware)).
+2. Power on the Tab5 and connect it to your WiFi network via its on-screen settings panel (swipe down from the top edge).
+3. Note the **IP address** shown on the Tab5 screen (e.g. `192.168.1.50`) — this goes into `device_ip` in the add-on configuration.
+4. *(Tip)* Assign a static DHCP IP to your Tab5 in your router so its address doesn't change after a reboot.
+
+---
+
 ## How to Create a Long-Lived Access Token (Step-by-Step)
 
 This is the recommended authentication method: Chromium signs in to Home Assistant automatically so you never have to type a password on the Tab5.
