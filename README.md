@@ -1,6 +1,6 @@
 # Home Assistant Add-on: Tab5 Web Display
 
-Home Assistant Add-on that runs headless Chromium and mirrors your Home Assistant Lovelace dashboards to an **M5Stack Tab5** running the [tab5-web-display](https://github.com/yejun/tab5-web-display) firmware — no LVGL widget development required.
+Home Assistant Add-on that runs headless Chromium and mirrors Home Assistant (or any web page) to an **M5Stack Tab5** running the [tab5-web-display](https://github.com/yejun/tab5-web-display) firmware — no LVGL widget development required.
 
 ## Features
 - Built-in touch **virtual keyboard** (28 standard layouts + custom JSON layouts, Shadow DOM aware).
