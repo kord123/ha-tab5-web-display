@@ -1,0 +1,46 @@
+configuration:
+  device_ip:
+    name: Tab5 IP address
+    description: Local WiFi IP address of your M5Stack Tab5 (shown in the Tab5 settings panel).
+  url:
+    name: Dashboard URL
+    description: URL to display on the Tab5 (for example, http://127.0.0.1:8123/lovelace/0).
+  auth_mode:
+    name: Authentication mode
+    description: "token: inject a Home Assistant Long-Lived Access Token; credentials: auto-fill username & password on login; manual: sign in once using the on-screen virtual keyboard."
+  ha_token:
+    name: Home Assistant Long-Lived Access Token
+    description: "For 'token' mode: Profile (bottom-left) -> Security -> Long-Lived Access Tokens -> Create token -> copy and paste here. See the Documentation tab for step-by-step instructions."
+  ha_username:
+    name: Home Assistant username
+    description: Used when auth_mode is 'credentials'. Recommend creating a dedicated non-admin user for the wall display.
+  ha_password:
+    name: Home Assistant password
+    description: Used when auth_mode is 'credentials'.
+  virtual_keyboard:
+    name: On-screen virtual keyboard
+    description: Inject a touch-friendly virtual keyboard into the browser for typing directly on the Tab5.
+  keyboard_layouts:
+    name: Active keyboard layouts
+    description: "Select only the standard layouts you need from the list (28 languages: en, uk, de, fr, es, it, pt, nl, pl, cs, sk, ro, hu, tr, sv, no, da, fi, el, bg, hr, sr, lt, lv, et, he, ar, ru). Order determines cycling order."
+  custom_keyboard_layouts:
+    name: Custom keyboard layouts (JSON or file path)
+    description: "JSON object defining custom layouts, or path to a JSON file such as /config/tab5_keyboards.json. See the Documentation tab for examples."
+  quality:
+    name: JPEG quality
+    description: Still-frame JPEG quality (35–100). Lower saves WiFi bandwidth; 90 is sharp for dashboards.
+  max_fps:
+    name: Max FPS
+    description: Maximum screen updates per second (5–60). 30 is smooth and light on Raspberry Pi.
+  power_save:
+    name: Tab5 WiFi power save
+    description: "auto: low power while idle, fast on touch/animation; off: always fast, higher battery draw."
+  capture:
+    name: Capture mode
+    description: "jpeg: faster and lower CPU while moving, lossless PNG when still; png: always lossless."
+  lanes:
+    name: TCP lanes
+    description: Number of parallel TCP connections to the Tab5 (1 or 2, requires firmware 1.3+).
+  extra_args:
+    name: Extra CLI arguments
+    description: Optional extra arguments passed to server.py (for advanced use).

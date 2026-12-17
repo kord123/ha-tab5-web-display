@@ -1,0 +1,46 @@
+configuration:
+  device_ip:
+    name: IP-адреса Tab5
+    description: Локальна WiFi IP-адреса вашого M5Stack Tab5 (відображається у налаштуваннях на екрані Tab5).
+  url:
+    name: URL дашборду
+    description: Сторінка Home Assistant, яку показувати на Tab5 (наприклад, http://127.0.0.1:8123/lovelace/0).
+  auth_mode:
+    name: Спосіб аутентифікації
+    description: "token — автоматичний вхід через Long-Lived Access Token; credentials — автозаповнення логіну й паролю; manual — ручний вхід один раз через екранну клавіатуру."
+  ha_token:
+    name: Long-Lived Access Token
+    description: "Для режиму 'token': Профіль (ліворуч знизу) → Безпека → Довготривалі токени доступу → Створити токен → скопіювати й вставити сюди. Детальніше — на вкладці «Документація»."
+  ha_username:
+    name: Логін Home Assistant
+    description: Потрібен для режиму 'credentials'. Рекомендується створити окремого не-адмін користувача для планшета.
+  ha_password:
+    name: Пароль Home Assistant
+    description: Потрібен для режиму 'credentials'.
+  virtual_keyboard:
+    name: Віртуальна клавіатура
+    description: Вбудовує сенсорну клавіатуру прямо у браузер для вводу тексту з екрана Tab5.
+  keyboard_layouts:
+    name: Активні розкладки клавіатури
+    description: "Оберіть зі списку лише ті стандартні розкладки, які вам потрібні (28 мов: en, uk, de, fr, es, it, pt, nl, pl, cs, sk, ro, hu, tr, sv, no, da, fi, el, bg, hr, sr, lt, lv, et, he, ar, ru). Порядок у списку визначає порядок перемикання."
+  custom_keyboard_layouts:
+    name: Власні розкладки клавіатури (JSON або шлях до файлу)
+    description: "JSON-об'єкт із власними розкладками або шлях до файлу, наприклад /config/tab5_keyboards.json. Приклад формату дивіться на вкладці «Документація»."
+  quality:
+    name: Якість JPEG
+    description: Якість статичних кадрів (35–100). Значення 90 дає чіткий текст і мінімальне навантаження.
+  max_fps:
+    name: Максимум FPS
+    description: Обмеження частоти оновлення (5–60). 30 FPS оптимально для дашбордів на Raspberry Pi 5.
+  power_save:
+    name: Енергозбереження WiFi на Tab5
+    description: "auto — економить батарею в простої, прискорюється при дотику; off — максимальна швидкість відгуку."
+  capture:
+    name: Режим захоплення
+    description: "jpeg — менше навантаження на CPU під час анімацій і lossless PNG у спокої; png — завжди без втрат."
+  lanes:
+    name: Кількість TCP-потоків
+    description: Паралельні з'єднання з Tab5 (1 або 2, для прошивки 1.3+).
+  extra_args:
+    name: Додаткові аргументи CLI
+    description: Необов'язкові прапорці для server.py (для досвідчених користувачів).
