@@ -4,9 +4,9 @@
 
 Home Assistant Add-on that runs headless Chromium and mirrors Home Assistant (or any web page) to an **M5Stack Tab5** running the [yejun/tab5-web-display](https://github.com/yejun/tab5-web-display) firmware — no custom LVGL widget development required.
 
-| Home Assistant on Tab5 (`scale: 2.5`) | Built-in Touch Virtual Keyboard |
-|---|---|
-| ![Home Assistant dashboard on M5Stack Tab5](docs/dashboard.jpg) | ![Virtual keyboard on M5Stack Tab5](docs/keyboard.jpg) |
+| Home Assistant on Tab5 (`scale: 2.5`) | Built-in Touch Virtual Keyboard | Tab5 Settings (`device_ip`) |
+|---|---|---|
+| ![Home Assistant dashboard on M5Stack Tab5](docs/dashboard.jpg) | ![Virtual keyboard on M5Stack Tab5](docs/keyboard.jpg) | ![Tab5 settings panel showing device IP](docs/settings.jpg) |
 
 ## Features
 - **Built-in touch virtual keyboard** — Shadow DOM aware (works with Home Assistant inputs), 28 standard layouts + custom JSON layouts.
