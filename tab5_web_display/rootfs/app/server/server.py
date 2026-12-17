@@ -981,7 +981,8 @@ class Mirror:
         """fingers: every finger down after this event. Chromium compares them with the previous event's, so a finger
         that lifts while others stay is a touchEnd that lists the others."""
         types = {EV_DOWN: "touchStart", EV_MOVE: "touchMove", EV_UP: "touchEnd"}
-        points = [{"x": fx, "y": fy, "id": f} for f, (fx, fy) in fingers.items()]
+        s = self.args.scale
+        points = [{"x": fx / s, "y": fy / s, "id": f} for f, (fx, fy) in fingers.items()]
         try:
             await asyncio.wait_for(self.cdp.send("Input.dispatchTouchEvent", {"type": types[kind], "touchPoints": points}), 2)
         except TIMEOUTS:
@@ -1039,7 +1040,8 @@ class Mirror:
         forward buttons go back and forward in the tab's history, as in a browser."""
         buttons, mods = flags & 0x1F, self.cdp_modifiers(flags >> 5)
         wheel, pan = struct.unpack("<bb", struct.pack("<H", z))
-        base = {"x": x, "y": y, "modifiers": mods, "buttons": buttons, "pointerType": "mouse"}
+        s = self.args.scale
+        base = {"x": x / s, "y": y / s, "modifiers": mods, "buttons": buttons, "pointerType": "mouse"}
         events = []
         if (x, y) != self.mouse_at:
             held = next((name for i, name in enumerate(MOUSE_BUTTONS[:3]) if self.mouse_buttons & 1 << i), "none")
@@ -2001,6 +2003,8 @@ async def main():
                          "plays; off: always off, for the quickest response but shorter battery life")
     ap.add_argument("--quality", type=int, default=95,
                     help="JPEG quality once the page is still (default 95); moving parts are sent rougher first")
+    ap.add_argument("--scale", type=float, default=1.0,
+                    help="HiDPI UI scale factor (e.g. 1.0, 1.25, 1.6, 2.0; default 1.0)")
     ap.add_argument("--max-fps", type=float, default=60, help="cap on updates per second (default 60)")
     ap.add_argument("--capture", choices=["jpeg", "png"], default="jpeg",
                     help="how Chromium hands over pages: jpeg (default) while they move and a lossless png once "
@@ -2104,8 +2108,10 @@ async def launch(pw, args, audio):
     It presents itself like a normal Chrome: some sites treat a browser that announces "HeadlessChrome" or
     navigator.webdriver as a bot (YouTube stops playback after a minute or so). The user agent is the browser's own
     with "Headless" removed, read on a first launch."""
-    opts = dict(executable_path=args.browser, headless=not args.show, viewport={"width": W, "height": H},
-                device_scale_factor=1, has_touch=True, args=["--disable-blink-features=AutomationControlled"])
+    s = args.scale
+    opts = dict(executable_path=args.browser, headless=not args.show,
+                viewport={"width": round(W / s), "height": round(H / s)},
+                device_scale_factor=s, has_touch=True, args=["--disable-blink-features=AutomationControlled"])
     if os.path.exists("/.dockerenv") or (hasattr(os, "geteuid") and os.geteuid() == 0):
         opts["args"].extend(["--no-sandbox", "--disable-dev-shm-usage"])
     if audio:   # Playwright mutes Chromium by default; with sound it plays into our sink instead of the PC's speakers

@@ -22,6 +22,7 @@ HA_PASSWORD=$(opt '.ha_password')
 VIRTUAL_KEYBOARD=$(jq -r 'if .virtual_keyboard == false then "false" else "true" end' "$OPTIONS_FILE")
 KEYBOARD_LAYOUTS=$(jq -r '(.keyboard_layouts // ["en","uk"]) | if type == "array" then join(",") else . end' "$OPTIONS_FILE")
 CUSTOM_KEYBOARD_LAYOUTS=$(opt '.custom_keyboard_layouts')
+SCALE=$(opt '.scale')
 QUALITY=$(opt '.quality')
 MAX_FPS=$(opt '.max_fps')
 POWER_SAVE=$(opt '.power_save')
@@ -36,6 +37,7 @@ fi
 
 URL="${URL:-http://127.0.0.1:8123}"
 AUTH_MODE="${AUTH_MODE:-token}"
+SCALE="${SCALE:-1.0}"
 QUALITY="${QUALITY:-90}"
 MAX_FPS="${MAX_FPS:-30}"
 POWER_SAVE="${POWER_SAVE:-auto}"
@@ -53,6 +55,7 @@ CMD=(
   --browser /usr/bin/chromium
   --profile "$PROFILE_DIR"
   --no-audio
+  --scale "$SCALE"
   --quality "$QUALITY"
   --max-fps "$MAX_FPS"
   --power-save "$POWER_SAVE"
@@ -100,5 +103,5 @@ if [[ -n "$EXTRA_ARGS" ]]; then
   CMD+=("${EXTRA_ARR[@]}")
 fi
 
-echo "Starting Tab5 Web Display -> Tab5=${DEVICE_IP}, URL=${URL}, auth=${AUTH_MODE}, vkb=${VIRTUAL_KEYBOARD}"
+echo "Starting Tab5 Web Display -> Tab5=${DEVICE_IP}, URL=${URL}, scale=${SCALE}, auth=${AUTH_MODE}, vkb=${VIRTUAL_KEYBOARD}"
 exec "${CMD[@]}"
