@@ -720,15 +720,15 @@
         * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
         .toggle {
           position: fixed;
-          right: 14px;
-          bottom: 14px;
-          width: 48px;
-          height: 48px;
-          border-radius: 24px;
+          right: clamp(6px, 1.5vw, 14px);
+          bottom: clamp(6px, 1.5vh, 14px);
+          width: clamp(30px, 7vh, 48px);
+          height: clamp(30px, 7vh, 48px);
+          border-radius: 50%;
           border: 1px solid rgba(255,255,255,0.22);
           background: rgba(20, 24, 32, 0.72);
           color: #f3f6fa;
-          font-size: 22px;
+          font-size: clamp(14px, 3.4vh, 22px);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -743,13 +743,13 @@
           left: 0;
           right: 0;
           bottom: 0;
-          padding: 10px 12px 14px;
+          padding: clamp(4px, 1.2vh, 10px) clamp(4px, 1vw, 12px) clamp(6px, 1.6vh, 14px);
           background: rgba(18, 22, 30, 0.96);
           border-top: 1px solid rgba(255,255,255,0.14);
           box-shadow: 0 -8px 28px rgba(0,0,0,0.45);
           display: none;
           flex-direction: column;
-          gap: 8px;
+          gap: clamp(3px, 1vh, 8px);
           pointer-events: auto;
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
           touch-action: manipulation;
@@ -758,24 +758,24 @@
         .row {
           display: flex;
           justify-content: center;
-          gap: 6px;
+          gap: clamp(3px, 0.6vw, 6px);
           width: 100%;
         }
         .key {
           flex: 1 1 0;
           min-width: 0;
-          height: 54px;
+          height: clamp(28px, 8.2vh, 54px);
           border: 1px solid rgba(255,255,255,0.10);
-          border-radius: 10px;
+          border-radius: clamp(5px, 1.2vh, 10px);
           background: #2b3242;
           color: #f5f7fb;
-          font-size: 22px;
+          font-size: clamp(12px, 3.2vh, 22px);
           font-weight: 500;
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          padding: 0 4px;
+          padding: 0 2px;
           touch-action: manipulation;
         }
         .key:active {
@@ -785,7 +785,7 @@
         .key.fn {
           background: #1f2533;
           color: #cfd8ea;
-          font-size: 18px;
+          font-size: clamp(10px, 2.6vh, 18px);
           flex: 1.25 1 0;
         }
         .key.wide-fn {
@@ -793,7 +793,7 @@
         }
         .key.wide-space {
           flex: 4.5 1 0;
-          font-size: 17px;
+          font-size: clamp(10px, 2.5vh, 17px);
           color: #cfd8ea;
         }
         .key.active {

@@ -28,7 +28,7 @@ configuration:
     description: "JSON object defining custom layouts, or path to a JSON file such as /config/tab5_keyboards.json. See the Documentation tab for examples."
   scale:
     name: UI Scale (HiDPI)
-    description: "Scales widgets and text crisply: 1.0 (1280x720), 1.25 (1024x576), 1.6 (800x450, touch-friendly), 2.0 (640x360, large cards)."
+    description: "Scales widgets and text crisply: 1.0 (1280x720), 1.25 (1024x576), 1.6 (800x450), 2.0 (640x360), 2.5 (512x288), 3.2 (400x225)."
   quality:
     name: JPEG quality
     description: Still-frame JPEG quality (35–100). Lower saves WiFi bandwidth; 90 is sharp for dashboards.

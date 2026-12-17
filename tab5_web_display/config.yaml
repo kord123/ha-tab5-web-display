@@ -1,5 +1,5 @@
 name: "Tab5 Web Display"
-version: "1.6.0-ha.5"
+version: "1.6.0-ha.6"
 slug: "tab5_web_display"
 description: "Mirror Home Assistant (or any web page) to an M5Stack Tab5 via headless Chromium with built-in touch virtual keyboard and automatic authentication"
 url: "https://github.com/kord123/ha-tab5-web-display"
@@ -42,7 +42,7 @@ schema:
   keyboard_layouts:
     - list(en|uk|de|fr|es|it|pt|nl|pl|cs|sk|ro|hu|tr|sv|no|da|fi|el|bg|hr|sr|lt|lv|et|he|ar|ru)
   custom_keyboard_layouts: str?
-  scale: list(1.0|1.25|1.6|2.0)
+  scale: list(1.0|1.25|1.6|2.0|2.5|3.2)
   quality: int(35,100)
   max_fps: int(5,60)
   power_save: list(auto|off)
