@@ -1,5 +1,5 @@
 name: "Tab5 Web Display"
-version: "1.6.0-ha.3"
+version: "1.6.0-ha.4"
 slug: "tab5_web_display"
 description: "Mirror Home Assistant (or any web page) to an M5Stack Tab5 via headless Chromium with built-in touch virtual keyboard and automatic authentication"
 url: "https://github.com/kord123/ha-tab5-web-display"

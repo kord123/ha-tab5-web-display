@@ -6,6 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       chromium \
+      libatomic1 \
       fonts-dejavu-core \
       fonts-liberation \
       fonts-noto-color-emoji \
