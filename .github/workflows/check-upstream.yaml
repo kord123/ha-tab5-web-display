@@ -22,18 +22,14 @@ jobs:
         run: |
           set -euo pipefail
 
-          CURRENT_FULL=$(grep -E '^version:' tab5_web_display/config.yaml | head -n1 | sed -E 's/^version:\s*"?([^"]+)"?/\1/' | tr -d '\r')
+          CURRENT_FULL=$(grep -E '^version:' tab5_web_display/config.yaml | head -n1 | sed -E 's/^version:[[:space:]]*"?([^"]+)"?/\1/' | tr -d '\r')
           CURRENT_BASE="${CURRENT_FULL%%-ha.*}"
           echo "Current add-on version: ${CURRENT_FULL} (upstream base: ${CURRENT_BASE})"
 
-          LATEST_TAG=$(curl -fsSL -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/yejun/tab5-web-display/releases/latest" 2>/dev/null \
-            | jq -r '.tag_name // empty' || true)
+          LATEST_TAG=$(gh api repos/yejun/tab5-web-display/releases/latest --jq '.tag_name // empty' 2>/dev/null || true)
 
           if [[ -z "$LATEST_TAG" ]]; then
-            LATEST_TAG=$(curl -fsSL -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/yejun/tab5-web-display/tags?per_page=1" \
-              | jq -r '.[0].name // empty')
+            LATEST_TAG=$(gh api 'repos/yejun/tab5-web-display/tags?per_page=1' --jq '.[0].name // empty')
           fi
 
           if [[ -z "$LATEST_TAG" ]]; then
